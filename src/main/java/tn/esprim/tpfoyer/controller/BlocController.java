@@ -43,4 +43,11 @@ public class BlocController {
     public Bloc modifyBloc(@RequestBody Bloc b) {
         return blocService.modifyBloc(b);
     }
+    @PutMapping("/affecterChambresABloc/{idBloc}")
+    public Bloc affecterChambresABloc(
+            @RequestBody List<Long> numChambres,
+            @PathVariable Long idBloc) {
+
+        return blocService.affecterChambresABloc(numChambres, idBloc);
+    }
 }

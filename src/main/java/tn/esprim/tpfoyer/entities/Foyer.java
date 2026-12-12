@@ -1,6 +1,7 @@
 package tn.esprim.tpfoyer.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -23,8 +24,10 @@ public class Foyer {
 
     @OneToOne
     private Universite universite;
-    @JsonIgnore
 
+
+
+    @JsonIgnoreProperties("foyer")
     @OneToMany(mappedBy = "foyer")
     private Set<Bloc> blocs;
 }

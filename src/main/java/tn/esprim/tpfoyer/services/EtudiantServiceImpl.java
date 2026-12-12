@@ -1,32 +1,30 @@
 package tn.esprim.tpfoyer.services;
 
-import lombok.AllArgsConstructor;
+import jakarta.persistence.EntityNotFoundException;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import tn.esprim.tpfoyer.dto.EtudiantRequestDto;
+import tn.esprim.tpfoyer.dto.EtudiantResponseDto;
 import tn.esprim.tpfoyer.entities.Etudiant;
+import tn.esprim.tpfoyer.mapper.EtudiantMapper;
 import tn.esprim.tpfoyer.repository.EtudiantRepository;
 
 import java.util.List;
 
 @Service
-@AllArgsConstructor
 public class EtudiantServiceImpl implements IEtudiantService {
 
-    private final EtudiantRepository etudiantRepository;
+    @Autowired
+    private  EtudiantRepository etudiantRepository;
+
+    @Autowired
+    private EtudiantMapper etudiantMapper;
 
     @Override
     public List<Etudiant> retrieveAllEtudiants() {
         return etudiantRepository.findAll();
     }
 
-    @Override
-    public Etudiant retrieveEtudiant(Long etudiantId) {
-        return etudiantRepository.findById(etudiantId).get();
-    }
-
-    @Override
-    public Etudiant addEtudiant(Etudiant e) {
-        return etudiantRepository.save(e);
-    }
 
     @Override
     public void removeEtudiant(Long etudiantId) {
@@ -36,5 +34,21 @@ public class EtudiantServiceImpl implements IEtudiantService {
     @Override
     public Etudiant modifyEtudiant(Etudiant etudiant) {
         return etudiantRepository.save(etudiant);
+    }
+
+
+
+    @Override
+    public EtudiantResponseDto retrieveEtudiant(Long etudiantId) {
+        Etudiant etudiant = etudiantRepository.findById(etudiantId)
+                .orElseThrow(() -> new EntityNotFoundException("Etudiant introuvable : " + etudiantId));
+        return etudiantMapper.toResponseDto(etudiant);
+    }
+
+    @Override
+    public EtudiantResponseDto addEtudiant(EtudiantRequestDto dto) {
+        Etudiant etudiant = etudiantMapper.toEntity(dto); // RequestDto -> entité
+        Etudiant saved = etudiantRepository.save(etudiant);
+        return etudiantMapper.toResponseDto(saved); // entité ->ResponseDto
     }
 }

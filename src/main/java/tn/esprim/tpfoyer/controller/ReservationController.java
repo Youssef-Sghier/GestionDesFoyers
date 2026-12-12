@@ -1,10 +1,13 @@
 package tn.esprim.tpfoyer.controller;
 
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
+import tn.esprim.tpfoyer.dto.ReservationResponseDto;
 import tn.esprim.tpfoyer.entities.Reservation;
 import tn.esprim.tpfoyer.services.IReservationService;
 
+import java.util.Date;
 import java.util.List;
 
 @RestController
@@ -14,10 +17,14 @@ public class ReservationController {
 
     private final IReservationService reservationService;
 
-    // http://localhost:8089/tpfoyer/reservation/retrieve-all-reservations
     @GetMapping("/retrieve-all-reservations")
-    public List<Reservation> getReservations() {
+    public List<ReservationResponseDto> getReservations() {
         return reservationService.retrieveAllReservations();
+    }
+
+    @GetMapping("/reservations/etudiant/{cinEtudiant}")
+    public List<ReservationResponseDto> getReservationsParEtudiant(@PathVariable("cinEtudiant") long cinEtudiant) {
+        return reservationService.getReservationsParCinEtudiant(cinEtudiant);
     }
 
     // http://localhost:8089/tpfoyer/reservation/retrieve-reservation/R1
@@ -42,5 +49,26 @@ public class ReservationController {
     @PutMapping("/modify-reservation")
     public Reservation modifyReservation(@RequestBody Reservation r) {
         return reservationService.modifyReservation(r);
+    }
+
+
+
+
+    @PostMapping("/ajouter-reservation/{idBloc}/{cinEtudiant}")
+    public Reservation ajouterReservation(@PathVariable("idBloc") long idBloc,
+                                          @PathVariable("cinEtudiant") long cinEtudiant) {
+        return reservationService.ajouterReservation(idBloc, cinEtudiant);
+    }
+
+    @PutMapping("/annuler-reservation/{cinEtudiant}")
+    public Reservation annulerReservation(@PathVariable("cinEtudiant") long cinEtudiant) {
+        return reservationService.annulerReservation(cinEtudiant);
+    }
+
+    @GetMapping("/get-reservations")
+    public List<Reservation> getReservationParAnneeUniversitaireEtNomUniversite(
+            @RequestParam("anneeUniversitaire") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) Date anneeUniversitaire,
+            @RequestParam("nomUniversite") String nomUniversite) {
+        return reservationService.getReservationParAnneeUniversitaireEtNomUniversite(anneeUniversitaire, nomUniversite);
     }
 }

@@ -1,5 +1,6 @@
 package tn.esprim.tpfoyer.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -27,6 +28,8 @@ public class Etudiant {
 
     @Temporal(TemporalType.DATE)
     private Date dateNaissance;
+
+    @JsonIgnore
 
     @ManyToMany
     private Set<Reservation> reservations;

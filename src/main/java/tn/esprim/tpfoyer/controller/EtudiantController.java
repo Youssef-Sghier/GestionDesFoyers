@@ -1,7 +1,11 @@
 package tn.esprim.tpfoyer.controller;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import tn.esprim.tpfoyer.dto.EtudiantRequestDto;
+import tn.esprim.tpfoyer.dto.EtudiantResponseDto;
 import tn.esprim.tpfoyer.entities.Etudiant;
 import tn.esprim.tpfoyer.services.IEtudiantService;
 
@@ -20,17 +24,21 @@ public class EtudiantController {
         return etudiantService.retrieveAllEtudiants();
     }
 
-    // http://localhost:8089/tpfoyer/etudiant/retrieve-etudiant/8
+
+
     @GetMapping("/retrieve-etudiant/{etudiant-id}")
-    public Etudiant retrieveEtudiant(@PathVariable("etudiant-id") Long eId) {
-        return etudiantService.retrieveEtudiant(eId);
+    public EtudiantResponseDto retrieveEtudiant(@PathVariable("etudiant-id") Long
+                                                        etudiantId) {
+        return etudiantService.retrieveEtudiant(etudiantId);
+    }
+    @PostMapping("/add-etudiant")
+    @ResponseStatus(HttpStatus.CREATED)
+    public EtudiantResponseDto addEtudiant(@Valid @RequestBody EtudiantRequestDto
+                                                   dto) {
+        return etudiantService.addEtudiant(dto);
     }
 
-    // http://localhost:8089/tpfoyer/etudiant/add-etudiant
-    @PostMapping("/add-etudiant")
-    public Etudiant addEtudiant(@RequestBody Etudiant e) {
-        return etudiantService.addEtudiant(e);
-    }
+
 
     // http://localhost:8089/tpfoyer/etudiant/remove-etudiant/{etudiant-id}
     @DeleteMapping("/remove-etudiant/{etudiant-id}")
